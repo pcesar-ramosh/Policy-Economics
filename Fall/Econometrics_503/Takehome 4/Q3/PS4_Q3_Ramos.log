@@ -1,0 +1,246 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  E:\William Collegue\Fall - First Semester\Econometrics 503 Ozier\Assignments Pdf\Takehome 4\Q3\PS4_Q3_Ramos.log
+  log type:  text
+ opened on:  18 Oct 2026, 17:55:48
+
+. ******************************************
+. 
+. set seed 1793
+
+. set obs 800
+Number of observations (_N) was 0, now 800.
+
+. generate x=rnormal()*3
+
+. generate q=rnormal()*16
+
+. generate y=4*x + q + 5
+
+. regress y x
+
+      Source |       SS           df       MS      Number of obs   =       800
+-------------+----------------------------------   F(1, 798)       =    498.54
+       Model |  127299.801         1  127299.801   Prob > F        =    0.0000
+    Residual |  203765.995       798  255.345859   R-squared       =    0.3845
+-------------+----------------------------------   Adj R-squared   =    0.3837
+       Total |  331065.796       799  414.350183   Root MSE        =     15.98
+
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           x |   4.243585   .1900568    22.33   0.000     3.870515    4.616656
+       _cons |   5.503484    .564982     9.74   0.000     4.394458    6.612511
+------------------------------------------------------------------------------
+
+. 
+. 
+. * (a)
+. 
+. * byt the central limit theorem is the sample is extremely large the beta hat will converge to population beta
+. 
+. * (b) 
+. regress y x
+
+      Source |       SS           df       MS      Number of obs   =       800
+-------------+----------------------------------   F(1, 798)       =    498.54
+       Model |  127299.801         1  127299.801   Prob > F        =    0.0000
+    Residual |  203765.995       798  255.345859   R-squared       =    0.3845
+-------------+----------------------------------   Adj R-squared   =    0.3837
+       Total |  331065.796       799  414.350183   Root MSE        =     15.98
+
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           x |   4.243585   .1900568    22.33   0.000     3.870515    4.616656
+       _cons |   5.503484    .564982     9.74   0.000     4.394458    6.612511
+------------------------------------------------------------------------------
+
+. 
+. global beta_1 = _b[x]
+
+. dis $beta_1
+4.2435851
+
+. 
+. global beta_0 = _b[_cons]
+
+. dis $beta_0
+5.5034842
+
+. 
+. * (c)
+. quietly regress y x
+
+. ereturn list
+
+scalars:
+                  e(N) =  800
+               e(df_m) =  1
+               e(df_r) =  798
+                  e(F) =  498.5387342819831
+                 e(r2) =  .3845151101930414
+               e(rmse) =  15.97954500899159
+                e(mss) =  127299.8011976464
+                e(rss) =  203765.9952381217
+               e(r2_a) =  .383743825869975
+                 e(ll) =  -3351.197148399764
+               e(ll_0) =  -3545.33510164762
+               e(rank) =  2
+
+macros:
+            e(cmdline) : "regress y x"
+              e(title) : "Linear regression"
+          e(marginsok) : "XB default"
+                e(vce) : "ols"
+             e(depvar) : "y"
+                e(cmd) : "regress"
+         e(properties) : "b V"
+            e(predict) : "regres_p"
+              e(model) : "ols"
+          e(estat_cmd) : "regress_estat"
+
+matrices:
+                  e(b) :  1 x 2
+                  e(V) :  2 x 2
+               e(beta) :  1 x 1
+
+functions:
+             e(sample)   
+
+. 
+. dis "r-squared: " e(r2)
+r-squared: .38451511
+
+. 
+. /*
+> we expect to reduce error, and R squared will be reduced!
+> */
+. 
+. * (d)
+. 
+. sum x
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           x |        800    .0248863    2.974456  -9.532548   10.34581
+
+. return list
+
+scalars:
+                  r(N) =  800
+              r(sum_w) =  800
+               r(mean) =  .0248862895352067
+                r(Var) =  8.84738862731278
+                 r(sd) =  2.974456022084169
+                r(min) =  -9.532547950744629
+                r(max) =  10.3458137512207
+                r(sum) =  19.90903162816539
+
+. global var_x =  r(Var)
+
+. sum y
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           y |        800    5.609091    20.35559   -68.8138   62.48485
+
+. global var_y =  r(Var)
+
+. quietly regress y x
+
+. 
+. *** var(_hat_y ) = var(b0 + b1*x + u)
+. *** var(_hat_y ) = b1^2 * var(x) 
+. 
+. scalar r2 = (_b[x]^2 * $var_x) / $var_y
+
+. dis r2
+.38451511
+
+. regress y x
+
+      Source |       SS           df       MS      Number of obs   =       800
+-------------+----------------------------------   F(1, 798)       =    498.54
+       Model |  127299.801         1  127299.801   Prob > F        =    0.0000
+    Residual |  203765.995       798  255.345859   R-squared       =    0.3845
+-------------+----------------------------------   Adj R-squared   =    0.3837
+       Total |  331065.796       799  414.350183   Root MSE        =     15.98
+
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           x |   4.243585   .1900568    22.33   0.000     3.870515    4.616656
+       _cons |   5.503484    .564982     9.74   0.000     4.394458    6.612511
+------------------------------------------------------------------------------
+
+. 
+. ereturn list
+
+scalars:
+                  e(N) =  800
+               e(df_m) =  1
+               e(df_r) =  798
+                  e(F) =  498.5387342819831
+                 e(r2) =  .3845151101930414
+               e(rmse) =  15.97954500899159
+                e(mss) =  127299.8011976464
+                e(rss) =  203765.9952381217
+               e(r2_a) =  .383743825869975
+                 e(ll) =  -3351.197148399764
+               e(ll_0) =  -3545.33510164762
+               e(rank) =  2
+
+macros:
+            e(cmdline) : "regress y x"
+              e(title) : "Linear regression"
+          e(marginsok) : "XB default"
+                e(vce) : "ols"
+             e(depvar) : "y"
+                e(cmd) : "regress"
+         e(properties) : "b V"
+            e(predict) : "regres_p"
+              e(model) : "ols"
+          e(estat_cmd) : "regress_estat"
+
+matrices:
+                  e(b) :  1 x 2
+                  e(V) :  2 x 2
+               e(beta) :  1 x 1
+
+functions:
+             e(sample)   
+
+. global rss = e(rss) / e(df_r)
+
+. sum y
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           y |        800    5.609091    20.35559   -68.8138   62.48485
+
+. global sst = r(Var)
+
+. 
+. dis "R^2: " 1 - $rss / $sst 
+R^2: .38374383
+
+. 
+. * (e)
+. twoway (scatter y x, msize(tiny) mcolor(gs12)) /// 
+>                 (lfit y x, lcolor(blue)), /// 
+>                 legend(off) ///
+>                 title("Scatter Plot y on x - PS4 Q3 Cesar Ramos")
+
+.                 
+. graph export ps4_q3_ramos.png, as(png) width(3000) replace  
+(file ps4_q3_ramos.png not found)
+file ps4_q3_ramos.png saved as PNG format
+
+. ***********
+. log close
+      name:  <unnamed>
+       log:  E:\William Collegue\Fall - First Semester\Econometrics 503 Ozier\Assignments Pdf\Takehome 4\Q3\PS4_Q3_Ramos.log
+  log type:  text
+ closed on:  18 Oct 2026, 17:55:50
+----------------------------------------------------------------------------------------------------------------------------------------------------

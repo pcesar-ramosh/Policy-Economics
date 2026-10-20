@@ -1,0 +1,94 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  E:\William Collegue\Fall - First Semester\Econometrics 503 Ozier\Assignments Pdf\Takehome 4\Q2\PS3_Q2_Ramos.log
+  log type:  text
+ opened on:  18 Oct 2026, 16:02:11
+
+. *******************************************
+. 
+. use "galton.dta", clear
+
+. 
+. * a
+. 
+. gen height_adj = 0
+
+. replace height_adj = height if female == 1
+(433 real changes made)
+
+. replace height_adj = 0.925*height if female !=1
+(465 real changes made)
+
+. 
+. label variable height "Height"
+
+. label variable height_adj "Adjusted height"
+
+. 
+. label define label_female 1 "Female" 0 "Male"
+
+. label values female label_female
+
+. 
+. *codebook female
+. 
+. * b  
+. gen midparent = 0.5*mother + 0.5*0.925*father
+
+. 
+. * c
+. 
+. reg midparent height_adj
+
+      Source |       SS           df       MS      Number of obs   =       898
+-------------+----------------------------------   F(1, 896)       =    316.69
+       Model |  662.927444         1  662.927444   Prob > F        =    0.0000
+    Residual |  1875.62217       896  2.09332832   R-squared       =    0.2611
+-------------+----------------------------------   Adj R-squared   =    0.2603
+       Total |  2538.54962       897  2.83004417   Root MSE        =    1.4468
+
+------------------------------------------------------------------------------
+   midparent | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+  height_adj |   .3578174    .020107    17.80   0.000     .3183551    .3972796
+       _cons |   41.13629   1.289201    31.91   0.000     38.60608     43.6665
+------------------------------------------------------------------------------
+
+. reg height_adj midparent
+
+      Source |       SS           df       MS      Number of obs   =       898
+-------------+----------------------------------   F(1, 896)       =    316.69
+       Model |  1352.14586         1  1352.14586   Prob > F        =    0.0000
+    Residual |  3825.62946       896  4.26967573   R-squared       =    0.2611
+-------------+----------------------------------   Adj R-squared   =    0.2603
+       Total |  5177.77532       897  5.77232477   Root MSE        =    2.0663
+
+------------------------------------------------------------------------------
+  height_adj | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   midparent |   .7298253   .0410114    17.80   0.000     .6493358    .8103149
+       _cons |   17.31774   2.628193     6.59   0.000      12.1596    22.47587
+------------------------------------------------------------------------------
+
+. dis  "is less than one: " round(_b[midparent], 0.0001)
+is less than one: .7298
+
+. 
+. 
+. *d 
+. quietly reg  height_adj midparent
+
+. predict p_height_adj
+(option xb assumed; fitted values)
+
+. 
+. twoway (scatter height_adj midparent) (line p_height_adj midparent) (line midparent midparent)
+
+. 
+. **********
+. log close
+      name:  <unnamed>
+       log:  E:\William Collegue\Fall - First Semester\Econometrics 503 Ozier\Assignments Pdf\Takehome 4\Q2\PS3_Q2_Ramos.log
+  log type:  text
+ closed on:  18 Oct 2026, 16:02:13
+----------------------------------------------------------------------------------------------------------------------------------------------------
