@@ -1,0 +1,343 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newlength{\cslentryspacingunit} % times entry-spacing
+\setlength{\cslentryspacingunit}{\parskip}
+\newenvironment{CSLReferences}[2] % #1 hanging-ident, #2 entry spacing
+ {% don't indent paragraphs
+  \setlength{\parindent}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+  \let\oldpar\par
+  \def\par{\hangindent=\cslhangindent\oldpar}
+  \fi
+  % set entry spacing
+  \setlength{\parskip}{#2\cslentryspacingunit}
+ }%
+ {}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{#1}\break}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\usepackage{xcolor} \usepackage{titling} \usepackage[spanish]{babel} \hfill \text{} \\[\bigskipamount] } \posttitle{\end{center}} \pretitle{ \begin{center} \includegraphics[width=4cm]{D:/UAEF_RAF/Prob_recession_raf/Proyecto/portai.png}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={Bolivia: Velocidad del dinero},
+  pdfauthor={Cesar Ramos},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Bolivia: Velocidad del dinero}
+\author{Cesar Ramos}
+\date{2024-01-16}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\protect\hyperlink{Introducciuxf3n}{Introducción} \textbar{}
+\protect\hyperlink{literatura}{Literatura} \textbar{}
+\protect\hyperlink{datasets}{Datos} \textbar{}
+\protect\hyperlink{metodologia}{Metodología} \textbar{}
+\protect\hyperlink{resultados}{Resultados} \textbar{}
+\protect\hyperlink{conclusion}{Conclusiones} \textbar{}
+\protect\hyperlink{references}{Referencias}
+
+\hypertarget{Introducciuxf3n}{%
+\section{Introducción}\label{Introducciuxf3n}}
+
+En el marco de la teoría cuantitativa del dinero, se postula que el
+número de transacciones en una economía debe ser equivalente a la
+cantidad de dinero que diha economía dispone por el número de veces que
+el dinero cambia de manos ( \emph{velocidad de dinero} ). Donde \(P*y\)
+es el PIB nominal (unidades de dinero que se gastan en un año), \(V\)
+velocidad del dinero (número de veces por año que se mueve una unidad
+monetaria)
+
+\[\begin{equation} \label{eq:eq01} \color{blue}{
+M*V=P*y
+ }
+\end{equation}\] Donde: - \textbf{M:} Agregado monetario \(M2\) -
+\textbf{V:} Velocidad del dinero - \textbf{P:} Nivel de precios -
+\textbf{y:} Producción total de la economía
+
+De la ecuación (\ref{eq:eq01}) \(V\) es la velocidad del dinero.
+
+\hypertarget{definiciuxf3n-de-velocidad-del-dinero}{%
+\subsection{Definición de velocidad del
+dinero}\label{definiciuxf3n-de-velocidad-del-dinero}}
+
+La \emph{velocidad del dinero} es la tasa a la cual el dinero circula en
+la economía. La velocidad de circulación del dinero en relación con el
+ingreso se mide como la razón del PIB nominal a la existencia del
+dinero. (Samuelson et al. (2010))
+
+\hypertarget{comportamiento-de-la-velocidad-de-dinero}{%
+\subsection{Comportamiento de la velocidad de
+dinero}\label{comportamiento-de-la-velocidad-de-dinero}}
+
+\includegraphics{velocidad_dinero_files/figure-latex/unnamed-chunk-2-1.pdf}
+
+En el gráfico anterior se puede observar como está disminuyendo la
+velocidad del dinero, esta disminución podría estar explicada por el
+mayor poder adquisitivo del dinero en la economía, lo que se reflejaría
+en una menor inflación en la economía del país.
+
+\textbf{-} Es decir, en la medida que disminuye la velocidad del dinero,
+el poder adquisitivo del dinero es mejor (menor inflación), por tal
+razón, las personas no aumentan excesivamente la demanda de dinero por
+motivo de transacción, especulación o imprevisto, ocasionando que el
+dinero pase por menos manos. \textbf{-} La teoría económica, plantea que
+existe una estrecha relación entre el comportamiento en el largo plazo
+de la velocidad del dinero y la tasa de inflación, la cual es gobernada
+por la tasa de crecimiento del dinero.\\
+\textbf{-} Las altas tasas de interés ocasionan que aumente el costo de
+oportunidad de tener dinero en efectivo, ocasionando que los
+consumidores demanden menos dinero, y debido a la relación inversa entre
+el dinero y su velocidad, genera un aumento en la velocidad del dinero.
+
+\hypertarget{anuxe1lisis-de-correlaciuxf3n-entre-agregado-monetarios-m2-y-velocidad-del-dinero}{%
+\subsection{Análisis de correlación entre agregado monetarios m2 y
+Velocidad del
+dinero}\label{anuxe1lisis-de-correlaciuxf3n-entre-agregado-monetarios-m2-y-velocidad-del-dinero}}
+
+En el siguiente gráfico se puede aprecciar que entre los años 1990 y
+2023 la dispersión entre la velocidad del dinero y el agregado monetario
+m2 (oferta de dinero), es negativa, es decir que, en la medida que
+aumente los medios de pago disminuye ls velocidad de dinero en Bolivia.
+
+Una de las explicaciones de porque el dinero se mueve más despacio se da
+en la medida que los ahorradores prefieren guardar el dinero debajo del
+colchón \emph{``Atesoramiento''} del dinero, o en saldos de sus cuentas
+bancarias durante un largo plazo.
+
+Por lo general, la velocidad del dinero disminuye en la medida que el
+índice de precios al consumidor presenta pequeñas variaciones o una
+inflación moderada, en cambio si las variaciones del IPC son
+significativas generando tasa de inflación superiores a las dos cifras,
+la velocidad del dinero aumenta.
+
+Igualemente, cuando la cantidad de dinero es grande en relación con el
+flujo de gastos, la velocidad de circulación del dinero es lenta; y
+cuando la circulación del dinero es rápida, la velocidad del dinero es
+alta.
+
+\includegraphics{velocidad_dinero_files/figure-latex/unnamed-chunk-3-1.pdf}
+
+Generalmente las políticas monetarias se han ortientado a controlar las
+tasas de crecimientos de los agregados monetarios como estrategia de
+mediano plazo para reducir el nivel de inflación.
+
+Sin embargo, en el intento de lograr estabilidad de precios, los banco
+han ejercido una considerable discreción para desviarse
+
+Una forma de poder ver la incidencia que tienen la tasa de crecimiento
+del PIB y el agregado monetario es través de diferencias-logarítmicas,
+es decir \$d(log(V))=d(log(PIB)) - d(log(M)) \$, como se muestra en la
+siguiente Figura.
+
+Una forma de interpretar esta relación es:
+
+\[
+\begin{equation}\color{blue}{
+  d(log(V))=d(log(PIB)) - d(log(M)) 
+   }
+\end{equation}
+\]
+
+\textbf{-} Si \((log(PIB)) > d(log(M))\) entonces \(d(log(V)) > 0 (+)\)
+\textbf{-} Si \((log(PIB)) < d(log(M))\) entonces \(d(log(V)) < 0 (-)\)
+\textbf{-} Si \((log(PIB)) = d(log(M))\) entonces \$d(log(V)) = 0 \$
+
+\includegraphics{velocidad_dinero_files/figure-latex/unnamed-chunk-4-1.pdf}
+
+\hypertarget{literatura}{%
+\section{Revisión de la literatura}\label{literatura}}
+
+De acuerdo a la metodología planteada por Chauvet, Marcelle \& Piger,
+Jeremy Max (1967), que acualmente se utiliza para la estimación de la
+probabilidad de recesión de Estados Unidos
+(\href{https://fred.stlouisfed.org/series/RECPROUSM156N}{Link}), las
+probabilidades de recesión suavizadas se obtienen a partir de un modelo
+de cambio de regimen Markov de factor dinámico aplicado a cuatro
+variables coincidentes mensuales: el empleo de nómina no agrícola, el
+índice de producción industrial, el ingreso personal real excluyendo los
+pagos de transferencia y las ventas comerciales y manufactureras reales.
+
+Abiad (2003) realiza un análisis de sistemas de alerta temprana (EWS)
+para crisis cambiarias, que propone una metodología de EWS basa en un
+modelo Markov Switching, que a diferencia de los métodos anteriores que
+requieren a priori señalar las fecha de crisis, el enfoque propueto
+identifica y caracteriza períodos de crisis endogenamente, que a su vez
+permite utilizar al modelo utilizar información que explica la dinámica
+de la variable (tipo de cambio).
+
+Otra investigaciones utilizan un umbral para definir los escenarios de
+crisis, no obstante la elección del umbral identificador de crisis es
+arbitrario (Un conjunto de umbrales utilizados en la literatura incluye
+\(1.5 \times \sigma\), \(1.645 \times \sigma\), \(1.75 \times \sigma\),
+\(2.5 \times \sigma\) y \(3 \times \sigma\)). Diferentes tipos de umbral
+resultan en diferentes coeficientes y fechas de crisis. La mayoria de
+estos estudios realizan ajustes \emph{ad hoc} en la variable binaria de
+crisis que podría instroducir una correlación serial artificial. Los
+modelos logit/probit asumen implicitamente independencia entre las
+observaciones \(t\).
+
+La propuesta de Abiad (2003) permite abordar la probabilidad de recesión
+mediante un modelo con probabilidades de transición variables en el
+tiempo, que puede corregir las limitaciones de los enfoque
+tradicionales:
+
+\hypertarget{datasets}{%
+\section{Datos}\label{datasets}}
+
+Para la estimación e identificación de los episodios de crisis de la
+actividad económica se consideraron variables de frecuencia mensual y
+trimestral. Las variables fueron expresadas en tasas de crecimiento
+anualizadas y en niveles para la tasa de interés.
+
+\hypertarget{metodologia}{%
+\section{Marco metodológico}\label{metodologia}}
+
+\hypertarget{identificaciuxf3n-de-los-reguxedmentes-de-la-actividad-econuxf3mica}{%
+\subsection{Identificación de los regímentes de la actividad
+económica}\label{identificaciuxf3n-de-los-reguxedmentes-de-la-actividad-econuxf3mica}}
+
+Para la estimación de la probabilidad de recesion, los trabajos
+identifican dos regimenes de la economía, como se señala en (Chauvet \&
+Piger, 2002). Por lo tanto, para hallar dos regímenes de probabilidad
+procederemos a emplear un modelo de cambio de regimen (Markov Switching
+Model, MSwM). Como se espera se identifican 2 regimenes: caracterizados
+por un bajo (low) o alta (high) volatilidad, en otras palabras,
+\emph{cambios lentos o abruptos} de la serie.
+
+\hypertarget{modelo-markov-switching}{%
+\subsubsection{Modelo Markov Switching}\label{modelo-markov-switching}}
+
+Un modelo de regresión lineal de cambio de régimen de dos estados y una
+matriz de probabilidad de transición tienen las
+
+\hypertarget{matriz-de-probabilidad-de-transiciuxf3n-de-markov}{%
+\subsubsection{Matriz de probabilidad de transición de
+Markov}\label{matriz-de-probabilidad-de-transiciuxf3n-de-markov}}
+
+\[
+\begin{equation}\color{blue}{
+\begin{align} 
+    P(s_t=j|s_{t−1}=i) = P_{ij} = \begin{bmatrix} p_{00} & p_{01}  \\ p_{10} & p_{11}  \end{bmatrix}
+\end{align}
+}
+\end{equation} 
+\]
+
+\hypertarget{variable-dependiente-binaria-01}{%
+\subsection{Variable dependiente binaria
+(0,1)}\label{variable-dependiente-binaria-01}}
+
+Creamos la variable de respuesta que toma valores entre 0 y 1 (Expansión
+y recesión), de acuerdo a citar (Cesar).
+
+\hypertarget{selecciuxf3n-de-variables}{%
+\subsection{Selección de variables}\label{selecciuxf3n-de-variables}}
+
+\hypertarget{correlaciones-cruzadas}{%
+\subsection{Correlaciones cruzadas}\label{correlaciones-cruzadas}}
+
+\hypertarget{resultados}{%
+\section{Resultados}\label{resultados}}
+
+\hypertarget{conclusion}{%
+\section{Conclusión}\label{conclusion}}
+
+\hypertarget{references}{%
+\section{Referencias}\label{references}}
+
+\hypertarget{refs}{}
+\begin{CSLReferences}{1}{0}
+\leavevmode\vadjust pre{\hypertarget{ref-abiadEarlyWarningSystems}{}}%
+Abiad, A. d. (2003). Early {Warning Systems}: {A Survey} and a
+{Regime-Switching Approach}. In \emph{IMF}.
+https://www.imf.org/en/Publications/WP/Issues/2016/12/30/Early-Warning-Systems-A-Survey-and-a-Regime-Switching-Approach-16293.
+
+\leavevmode\vadjust pre{\hypertarget{ref-chauvetmarcelleSmoothedRecessionProbabilities1967}{}}%
+Chauvet, Marcelle, \& Piger, Jeremy Max. (1967). Smoothed {U}.{S}.
+{Recession Probabilities}. In \emph{FRED, Federal Reserve Bank of St.
+Louis}. https://fred.stlouisfed.org/series/RECPROUSM156N; {FRED, Federal
+Reserve Bank of St. Louis}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-chauvetIdentifyingBusinessCycle2002}{}}%
+Chauvet, M., \& Piger, J. (2002). \emph{Identifying {Business Cycle
+Turning Points} in {Real Time}} (\{\{SSRN Scholarly Paper\}\} No.
+367620). \url{https://doi.org/10.2139/ssrn.367620}
+
+\leavevmode\vadjust pre{\hypertarget{ref-samuelson2010macroeconomia}{}}%
+Samuelson, P. A., Nordhaus, W. D., Cantú, J. de J. S., \& Guajardo, R.
+C. R. (2010). \emph{Macroeconom{ı́}a con aplicaciones a latinoam{é}rica}.
+McGraw-Hill Ciudad de M{é}xico, M{é}xico.
+
+\end{CSLReferences}
+
+\end{document}

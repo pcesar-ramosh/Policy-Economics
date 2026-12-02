@@ -1,0 +1,397 @@
+---
+title: 'Bolivia: Velocidad del dinero'
+author: "Cesar Ramos"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    latex_engine: pdflatex
+    #latex_engine : xelatex
+    toc: yes
+    toc_depth: '3'
+    includes:
+      in_header: myheader.tex
+      #in_header: header.tex
+      #before_body: before_body.tex
+      #after_body: after_body.tex
+  html_document:
+    always_allow_html: true 
+    keep_md: true
+    theme: united
+    highlight: tango
+    code_folding: hide
+    toc: yes
+    toc_float: yes
+    toc_collapsed: yes
+    toc_depth: 3
+    number_sections: yes
+    fig_width: 6
+    fig_height: 4
+    css: styles.css
+  word_document:
+    toc: yes
+    toc_depth: '3'
+title_image: portai.png
+title_image_size: 25%
+bibliography: ref_prob_rec.bib
+csl: apa.csl
+header-includes:  
+  \usepackage{xcolor} 
+  \usepackage{titling} 
+  \usepackage[spanish]{babel} 
+  \usepackage{fancyhdr} 
+  \pagestyle{fancy} 
+  \fancyfoot[C]{Copyright © 2024. Todos los derechos reservados.}
+  \hfill \text{} \\[\bigskipamount] } \posttitle{\end{center}} \pretitle{ \begin{center}
+  \includegraphics[width=4cm]{C:/Users/paulo.ramos/Dropbox/Velocidad_m2/rmarkdown_file/portai.png}
+---
+
+::: {style="text-align:center"}
+<img src="portada_uaef.png"/>
+:::
+
+[Introducción](#Introducción) \| [Literatura](#literatura) \| [Datos](#datasets) \| [Metodología](#metodologia) \| [Resultados](#resultados) \| [Conclusiones](#conclusion) \| [Referencias](#references)
+
+<div align="justify">
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+	echo = FALSE,
+	message = FALSE,
+	warning = FALSE
+)
+```
+
+```{r}
+library(webshot)
+tinytex::tlmgr_install("babel-spanish")
+
+```
+
+
+```{r import_Data}
+rm(list = ls())
+library(readxl)
+data_velo <- read_excel("Variables monetarias (16.01.2024).xlsx", sheet = "data_mod")
+df_velo <- as.data.frame(data_velo)
+
+data_incid <- read_excel("Variables monetarias (16.01.2024).xlsx", sheet = "G_Incidencia")
+df_incid <- as.data.frame(data_incid)
+
+
+data_hd_plot <- read_excel("Variables monetarias (16.01.2024).xlsx", sheet = "HD_plot")
+df_hd_var <- as.data.frame(data_hd_plot)
+
+#### Para las tablas
+data_regm2 <- read_excel("Variables monetarias (16.01.2024).xlsx", sheet = "regm2")
+df_regm2 <- as.data.frame(data_regm2)
+data_regm2p <- read_excel("Variables monetarias (16.01.2024).xlsx", sheet = "regm2p")
+df_regm2p <- as.data.frame(data_regm2p)
+```
+
+
+# Introducción {#Introducción}
+
+Este trabajo emprende un análisis empírico de la evolución de la velocidad del dinero en Bolivia a lo largo de las últimas dos décadas. El objetivo principal radica en ilustrar los factores que han influido en la pronunciada tendencia decreciente de esta variable. Cabe destacar que Bolivia opera actualmente como una economía desdolarizada, es decir que alrededor del 80 por ciento de depósitos en el sistema financiero se encuentran en moneda doméstica. Permitiendo autonomía en la política monetaria y que la moneda local cumpla con las funciones del dinero (unidad de cuenta, medio de pago y reserva de valor). (@bolivarbolivianizacion y @laframboise2017bolivia)
+
+La política monetaria implementada por el Banco Central se orienta a mantener la estabilidad del poder adquisitivo interno de la moneda, contribuyendo así al desarrollo económico y social del país. En el ejercicio de sus funciones, la entidad se encarga de ejecutar la política monetaria mediante el control de la cantidad de dinero en circulación y el crédito interno. Para ello, lleva a cabo emisiones, colocaciones y adquisiciones de títulos valores, así como operaciones de mercado abierto.
+
+La autoridad monetaria, además, cumple la función de emitir la unidad monetaria de Bolivia, el boliviano, en billetes y monedas, los cuales tienen curso legal a nivel nacional. En este contexto, resulta fundamental examinar el papel de la autoridad monetaria en relación con la oferta monetaria y los agregados monetarios. En este marco, se torna relevante analizar la velocidad de circulación del dinero y sus posibles determinantes que afectan su dinámica.
+
+En el marco de la teoría cuantitativa del dinero, se postula que el número de transacciones en una economía debe ser equivalente a la cantidad de dinero que dicha economía dispone por el número de veces que el dinero cambia de manos ( _velocidad de dinero_ ). Donde $P*y$ es el PIB nominal (unidades de dinero que se gastan en un año), $V$ velocidad del dinero (número de veces por año que se mueve una unidad monetaria) 
+
+$$\begin{equation} 
+M*V=P*y
+\end{equation}$$
+Donde: 
+
+- **M:** Agregado monetario $M2$
+- **V:** Velocidad del dinero
+- **P:** Nivel de precios
+- **y:** Producción total de la economía
+
+
+## Definición de velocidad del dinero
+La _velocidad del dinero_ es la tasa a la cual el dinero circula en la economía. La velocidad de circulación del dinero en relación con el ingreso se mide como la razón del PIB nominal a la existencia del dinero. (@samuelson2010macroeconomia)
+
+De manera conceptual, la _velocidd del dinero_ mide la cantidad de veces que se utiliza una unidad monetaria para comprar bienes y servicios dentro de un período de tiempo determinado. Este concepto, relaciona el tamaño de la actividad económica con una determinada oferta monetaria.
+
+# Hechos estilizados
+
+## Comportamiento de la velocidad de dinero
+
+```{r fig.height=5, fig.width=8}
+# install.packages("plotly")
+library(plotly)
+grafico_plotly <- plot_ly(data = df_velo, x = ~quarter) %>%
+  add_lines(y = ~VM2_NSA, name = "Velocidad m2", type = "scatter", mode = "lines") %>%
+  add_lines(y = ~`var_vm2`, name = "var% velocidad m2", type = "scatter", mode = "lines+markers", yaxis = "y2") %>%
+  layout(
+    title = "Velocidad del dinero, 1990q1-2023q3",
+    xaxis = list(title = "Quarter", tickangle = -90),
+    yaxis = list(title = "Velocidad m2 (Eje izquierdo)", side = "left"),
+    yaxis2 = list(title = "Var% velocidad m2 (Eje derecho)", side = "right", overlaying = "y"),
+    showlegend = TRUE
+  )
+grafico_plotly
+
+```
+
+
+En el gráfico anterior se puede observar como está disminuyendo la velocidad del dinero, esta disminución podría estar explicada por el mayor poder adquisitivo del dinero en la economía, lo que se reflejaría en una menor inflación en la economía del país.
+
+**-** Es decir, en la medida que disminuye la velocidad del dinero, el poder adquisitivo del dinero es mejor (menor inflación), por tal razón, las personas no aumentan excesivamente la demanda de dinero por motivo de transacción, especulación o imprevisto, ocasionando que el dinero pase por menos manos.
+
+**-** Las altas tasas de interés ocasionan que aumente el costo de oportunidad de tener dinero en efectivo, ocasionando que los consumidores demanden menos dinero, y debido a la relación inversa entre el dinero y su velocidad, genera un aumento en la velocidad del dinero.
+
+## Análisis entre el agregado monetarios m2 y la Velocidad del dinero
+
+En el siguiente gráfico se puede aprecciar que entre los años 1990 y 2023 la dispersión entre la velocidad del dinero y el agregado monetario m2, es negativa, es decir que, en la medida que aumente los medios de pago disminuye la velocidad de dinero en Bolivia.
+
+$$\begin{equation}
+ \downarrow V=\frac{Y}{\uparrow M}
+\end{equation}$$
+
+Una de las explicaciones de porque el dinero se mueve más despacio se da en la medida que los ahorradores prefieren guardar el dinero debajo del colchón _"Atesoramiento"_ del dinero, o en saldos de sus cuentas bancarias durante un largo plazo.
+
+Por lo general, la velocidad del dinero disminuye en la medida que el índice de precios al consumidor presenta pequeñas variaciones o una inflación moderada, en cambio si las variaciones del IPC son significativas generando tasa de inflación superiores a las dos cifras, la velocidad del dinero aumenta. 
+
+Igualmente, cuando la cantidad de dinero es grande en relación con el flujo de gastos, la velocidad de circulación del dinero es lenta; y cuando la circulación del dinero es rápida, la velocidad del dinero es alta.
+
+```{r fig.height=5, fig.width=8}
+library(plotly)
+scatter_plot <- plot_ly(data = df_velo, 
+                        x = ~VM2_NSA, 
+                        y = ~M2, 
+                        text = ~quarter, 
+                        type = 'scatter', 
+                        mode = 'markers')
+scatter_plot <- scatter_plot %>% 
+  layout(title = "Gráfico de Dispersión: Agregado M2 vs Velocidad M2",
+         xaxis = list(title = "Velocidad m2"),
+         yaxis = list(title = "Agregado monetario m2"),
+         showlegend = TRUE)
+scatter_plot <- scatter_plot %>% 
+  layout(annotations = list(text = df_velo$quarter, 
+                            x = df_velo$VM2_NSA, 
+                            y = df_velo$M2, 
+                            showarrow = FALSE, 
+                            ax = 0, 
+                            ay = -40,
+                            font = list(size = 8)))
+
+scatter_plot
+
+```
+
+
+Una forma de poder ver la incidencia que tienen la tasa de crecimiento del PIB y el agregado monetario es través de diferencias-logarítmicas, es decir $d(log(V))=d(log(PIB)) - d(log(M))$, como se ilustra a continuación.
+
+Una forma de interpretar esta relación es: 
+
+$$
+\begin{equation}
+  d(log(V))=d(log(PIB)) - d(log(M)) 
+\end{equation}
+$$
+
+
+- **a)** Si $(log(PIB)) > d(log(M))$ entonces $d(log(V)) > 0 (+)$
+- **b)** Si $(log(PIB)) < d(log(M))$ entonces $d(log(V)) < 0 (-)$
+- **c)** Si $(log(PIB)) = d(log(M))$ entonces $d(log(V)) = 0$
+
+
+```{r fig.height=5, fig.width=8}
+library(plotly)
+stacked_bar_line_plot <- plot_ly(data = df_incid, x = ~quarter...1) %>%
+  # Barras apiladas
+  add_trace(y = ~dlog_pibn, type = 'bar', name = 'dlog_pibn', marker = list(color = 'navy')) %>%
+  add_trace(y = ~dlog_m2, type = 'bar', name = 'dlog_m2', marker = list(color = 'gray')) %>%
+  # Línea
+  add_trace(y = ~dlog_vm2, type = 'scatter', mode = 'lines', name = 'dlog_vm2', line = list(color = 'darkred')) %>%
+  # Personaliza el gráfico
+  layout(title = "Varación anualizada de la velocidad del dinero, 1991q1-2023q3",
+         xaxis = list(title = "Trimestre"),
+         yaxis = list(title = "Variación porcentual"),
+         barmode = 'stack',
+         showlegend = TRUE)
+stacked_bar_line_plot
+
+```
+
+
+## Relación de velocidad de dinero y agregado monetario $m2$
+
+Como señala @rodriguez2006behavior, existe una estrecha relación entre el comportamiento en el largo plazo de la velocidad del dinero y la inflación, la cual es gobernada por la tasa de crecimiento del dinero. En el estado estacionario, economías con altas tasas de crecimiento del dinero deberían presentar elevados niveles de inflación y mayores tasas de interés. Debido a estas tasas de interés más altas, el costo de oportunidad de tener dinero aumenta, por lo que el público demanda menos dinero y, derivado de la relación inversa entre la demanda de dinero y su velocidad, esta última se ve aumentada. Por lo tanto, debería existir una relación positiva y estrecha entre la velocidad del dinero, la tasa de creación de dinero y la inflación promedio. 
+
+```{r fig.height=5, fig.width=8}
+library(plotly)
+
+fig <- plot_ly(df_velo, x = ~VM2_NSA, y = ~M2, text = ~paste('Infla_last: ', infla_last), color = ~thres_infla, colors = c("#1034A6", "#FF0800"), type = 'scatter', mode = 'markers',
+        marker = list(size = ~infla_last, opacity = 0.8))
+
+fig <- fig %>% layout(title = 'Velocidad de dinero y agregado monetario m2 por inflación',
+         xaxis = list(showgrid = FALSE, title = "Velocidad m2"),
+         yaxis = list(showgrid = FALSE, title = "Agregado monetario m2"))
+
+fig
+
+
+```
+
+En el siguiente gráfico se aprecia la relación entre des-dolarizada (bolivianización[^2]) y la velocidad del dinero, la cual muestra una relación inversa, es decir en épocas de alta dolarización la velocidad del dinero fue alta, por el contrario, en periodos de baja dolarización (bolivianización) la velocidad presentó una baja velocidad.
+
+[^2]: Proporción de depósitos del sistema financiero en Moneda Nacional.
+
+De acuerdo a @bolivarbolivianizacion, la bolivianización[^1] contribuyó al incremento de las Reservas Internacionales Netas (RIN), toda vez que la reducción de transacciones financieras en moneda extranjera, atribuidas principalmente al desplazamiento de los ahorros de moneda extranjera al boliviano, implicó mayores operaciones de cambio en las cuales la autoridad monetaria se benefició con la acumulación de divisas.
+
+La relación inversa entre bolivianización y velocidad del dinero es sustentada por @levy2021dolarizacion, el cual señala que un proceso de desdolarización involucra, el reemplazo del dólar por la moneda nacional como único medio legal. En ese caso la oferta de dinero se incremente para atender la demanda por moneda legal para realizar transacciones.
+
+#Por otro lado, en un contexto de desdolarización, una conversión forzada casi inevitablemente disparará una corrida bancaria, la que, en ausencia de los dólares necesarios, requerirá algún mecanismo de suspensión de convertibilidad de los depósitos, ya sea a través de la quiebra de las entidades (costosa e improbable alternativa) o mediante el congelamiento, reprogramación y potencial titularización de depósitos, con la salvedad de exceptuar los dineros transaccionales (cuentas corrientes y cajas de ahorro) necesarios para el funcionamiento de la economía y el sistema de pagos.
+
+#Del mismo modo, es de esperar que la crisis de liquidez asociada a la corrida lleve a los ahorrista locales a desprenderse de activos no bancarios en busca de la moneda extranjera, deprimiendo el valor de aquellos, reduciendo la velocidad del dinero y alimentando aún más la presión sobre el tipo de cambio o sobre las reservas. Un aspecto importante de la caída de la velocidad de circulación es su impacto en los ingresos de los trabajadores informales, que suelen percibir sus ingresos en efectivo, un dato que contribuiría a la naturaleza regresiva del proceso de desdolarización.
+
+
+[^1]: Bolivianización. Proceso a través del cual se incentiva la confianza del público en la moneda nacional y ésta, a su vez, recupera de manera más extendida las funciones de dinero en la economía nacional, como unidad de cuenta, medio de cambio y depósito de valor, así como patrón para pagos diferidos, en lugar de la moneda extranjera.
+
+```{r fig.height=5, fig.width=8}
+library(plotly)
+df_filtered <- df_velo[complete.cases(df_velo$VM2_NSA, df_velo$M2, df_velo$dolarizacion, df_velo$BOLI_DEPOSITOS__), ]
+fig <- plot_ly(df_filtered, x = ~VM2_NSA, y = ~M2, text = ~paste('Bolivianización: ', BOLI_DEPOSITOS__), color = "#FF8F00",type = 'scatter', mode = 'markers',
+        marker = list(size = ~BOLI_DEPOSITOS__, opacity = 0.1))
+fig <- fig %>% layout(title = 'Velocidad de dinero y agregado monetario m2 por bolivianización',
+         xaxis = list(showgrid = FALSE, title = "Velocidad m2"),
+         yaxis = list(showgrid = FALSE, title = "Agregado monetario m2"))
+fig
+```
+
+De acuerdo con la teoría económica, la relación entre la velocidad del dinero y la tasa de interés debe ser positiva. La intuición es que la tasa de interés representa el costo de oportunidad de mantener saldos monetarios. A mayor tasa de interés el costo de mantener dinero es mayor y por consiguiente se demanda menos dinero. Como la relación entre la velocidad y el dinero es inversa (de acuerdo a la definición de la velocidad), mayores tasas de interés implican mayor velocidad.
+
+```{r fig.height=5, fig.width=8}
+library(plotly)
+fig <- plot_ly(df_velo, x = ~VM2_NSA, y = ~M2, text = ~paste('Tasa pasiva: ', TASA_PAS), color = ~thres_tasas, colors = c("#1034A6", "#CCFF00"), type = 'scatter', mode = 'markers',
+        marker = list(size = ~TASA_PAS, opacity = 0.8))
+
+fig <- fig %>% layout(title = 'Velocidad del dinero y agregado monetario m2 por tasas de interés pasiva',
+         xaxis = list(showgrid = FALSE, title = "Velocidad m2"),
+         yaxis = list(showgrid = FALSE, title = "Agregado monetario m2"))
+
+fig
+
+
+```
+
+# Revisión de la literatura
+
+De acuerdo a @samayoa2017estudio, identifican los factores que explican la evolución de la velocidad del dinero en Guatemala. En sus resultados hallan que en el período 2001-2012, el crecimiento económico y el proceso de monetización han reducido la velocidad del dinero, como resultado de una mayor bancarización y la expansión de la economía de mercado, con lo cual se demanda más dinero. Este efecto domina sobre el otro efecto que tienen las innovaciones financieras y la tecnología, factores que aumentan la velocidad del dinero (al reducir su demanda).
+
+Además, comprueban que velocidad del dinero es función positiva de la tasa de interés. La tasa de interés representa el costo de oportunidad de mantener saldos monetarios. Cuanto mayor sea esta, menor será la demanda de dinero y por consiguiente la velocidad
+aumenta. Se encontró un quiebre estructural importante en 1989-1990, el que corresponde a la liberalización de las tasas de interés. Para el período anterior a 1990 la relación de la velocidad de M2 era negativa con respecto a la tasa de interés y se torna positiva a partir de dicha fecha. La tendencia de la tasa de interés es decreciente a partir de ese año y por consiguiente lleva a la velocidad del dinero a un nivel de equilibrio más bajo, consistente con el valor de tasa de interés de equilibrio de largo plazo.
+
+@akinlo2012financial examinan cómo el desarrollo financiero afecta la velocidad del dinero en Nigeria entre 1986 y 2010. Se confirma una relación significativa entre la velocidad del dinero y medidas de desarrollo financiero, junto con hallazgos que indican una influencia negativa de la tasa de cambio actual en la velocidad del dinero y una relación positiva entre el ingreso per cápita y la velocidad del dinero. Además, se encuentra que las autoridades monetarias no pueden aumentar la oferta de dinero sin generar presión inflacionaria, destacando la importancia de la estabilidad del tipo de cambio y políticas monetarias coordinadas.
+
+Los autores emplean modelos de cointegración y corrección de errores para evaluar la relación entre desarrollo financiero y velocidad del dinero. Los resultados muestran la significancia de las variables de desarrollo financiero en el modelo de largo plazo, especialmente en la velocidad del dinero estrecha, y la importancia de mantener políticas monetarias y fiscales coherentes para estabilizar la economía y el tipo de cambio. Se subraya la necesidad de políticas que fomenten el desarrollo del sistema financiero para mejorar la velocidad del dinero a largo plazo.
+
+El estudio realizados por @syrotian2012velocity, analiza los determinantes de la velocidad del dinero de Ucrania. Se observa una notable disminución en la velocidad, que pasó de 8 a principios de siglo a 1 a finales de la década de 2000. Se examinaron los efectos de la inflación, la volatilidad del crecimiento monetario y la riqueza real en la velocidad de circulación durante el período de muestra de 2001 a 2011. 
+
+Los resultados muestran una relación intermedia entre la inflación y la velocidad, distinta a lo esperado para un país desarrollado. Aunque la inflación tuvo un efecto negativo en la velocidad en los años 90, en los 2000 no tuvo impacto. Esto se atribuye al estado de transición del desarrollo del país, donde las diferencias en los niveles bajos de inflación no afectan la velocidad. Los análisis de cointegración indican que la riqueza real de la población tiene un efecto negativo significativo en la velocidad. El aumento de la riqueza, combinado con la falta de oportunidades de inversión y gasto disponibles, resultó en una menor circulación monetaria durante el período estudiado.
+
+El análisis realizado en Colombia (2005-2020) sobre la teoría cuantitativa del dinero, @acosta2020velocidad muestra que la velocidad del dinero se correlaciona positivamente con la tasa de interés del mercado financiero, aunque no de manera significativa. La oferta monetaria y el nivel de precios presentan una correlación negativa, siendo el nivel de precios la variable más influyente. Un aumento del 1% en los precios reduce la velocidad del dinero en 7,69%, mientras que un incremento del 1% en la tasa de interés de los DTF a 30 días aumenta la velocidad en un 0,21%. A su vez, un aumento del 1% en la oferta monetaria disminuye la velocidad en un 1,33%. Estos resultados validan la teoría cuantitativa del dinero y resaltan la relación entre las variables clave de la economía colombiana.
+
+
+El estudio realizado por @nunes2018determinants analiza el comportamiento de la velocidad del dinero en Portugal entre 1891 y 1998, centrándose en factores macroeconómicos e institucionales. Se estima la relación de cointegración entre la velocidad del dinero, variables macroeconómicas y variables institucionales, evidenciando dos vectores distintos: uno que refleja la relación entre la velocidad del dinero y variables macroeconómicas, y otro que refleja la relación con variables institucionales. Se observa un patrón en forma de U con un punto de inflexión alrededor de 1970, similar al caso español y propio de países con desarrollo económico e institucional tardío. El análisis destaca que la velocidad del dinero en Portugal se explica simultáneamente por variables tradicionales e institucionales, con un patrón en forma de U determinado en gran medida por factores institucionales, y con un punto de inflexión posterior en comparación con la evidencia internacional, sugiriendo características de países con procesos de desarrollo económico e institucional tardíos.
+
+# Marco metodológico {#metodologia}
+
+Se contrastaron los determinantes de la velocidad del dinero mediante la consideración de variables propuestas por la literatura y variables de control. Se emplearon modelos de regresión lineal, cointegración y Método Generalizado de Momentos (GMM). Los resultados hallados guardan consistencia con la literatura y los determinantes de la velocidad del dinero. 
+
+Los resultados obtenidos concuerdan con los hallazgos previos de la literatura sobre los determinantes de la velocidad del dinero. Además, los modelos estimados pasaron las pruebas de normalidad de los residuos y se corrigió la correlación serial de los residuos. Para abordar los efectos de sesgo de variable omitida y endogeneidad, se implementó el Método GMM, utilizando instrumentos[^3] que cumplen con la condición de relevancia y exogeneidad.
+
+[^3]: Los instrumentos utilizados para el modelo GMM son rezagos de la variación de M2, PIB, tipo de cambio real, depósitos, reserva de divisas, importación de bienes de capital y RIN. 
+
+```{r}
+library(knitr)
+library(dplyr)
+kable(df_regm2, caption = "Velocidad agregado monetario M2")
+
+```
+
+```{r}
+library(knitr)
+kable(df_regm2p, caption = "Velocidad agregado monetario M2'")
+
+```
+
+
+
+$$
+\begin{equation}
+velocidad\ del\ dinero_{m2} = f[PIB_t(+), \pi (-), Créditos(+), Depósitos(-), Tasa\ de\ interés (+)]
+\end{equation}
+$$
+
+
+## Descomposición histórica del Modelo VAR
+
+Las estimación del modelo VAR implica analizar las interralaciones dinámicas entre las variables económicas relevantes y la velocidad. Una vez estimado el modelo VAR se evalúa que este cumpla con todas las condiciones de normalidad y estabilidad. Posterior a ello, se realizó la descomposición histórica (DH) para entender como cada variable contibuye a la variaciones de la velocidad  del dinero a lo largo del timepo.
+
+El proceso de DH implica desglozar la variación de la velocidad en porcentajes atribuibles a choque específicos en cada una de las variables consideradas en el modelo VAR.  
+
+```{r fig.height=5, fig.width=8}
+# Instala las librerías si no las tienes instaladas
+# install.packages("plotly")
+# install.packages("dplyr")
+
+# Carga las librerías necesarias
+library(plotly)
+library(dplyr)
+
+# Suponiendo que df_hd_var es tu dataframe
+# Asegúrate de tener las columnas necesarias en el formato correcto
+
+# Crear gráfico combinado con barras apiladas y línea
+plot <- plot_ly(data = df_hd_var, x = ~times)
+
+# Agregar barras apiladas
+#plot <- plot %>% add_trace(y = ~Var_vm2, type = 'bar', name = 'Var_vm2')
+plot <- plot %>% add_trace(y = ~tasa_i, type = 'bar', name = 'tasa_i')
+plot <- plot %>% add_trace(y = ~inflacion, type = 'bar', name = 'inflacion')
+plot <- plot %>% add_trace(y = ~var_tcr, type = 'bar', name = 'var_tcr')
+plot <- plot %>% add_trace(y = ~var_cred, type = 'bar', name = 'var_cred')
+plot <- plot %>% add_trace(y = ~var_dep, type = 'bar', name = 'var_dep')
+plot <- plot %>% add_trace(y = ~var_pib, type = 'bar', name = 'var_pib')
+plot <- plot %>% add_trace(y = ~var_vm2_base, type = 'bar', name = 'var_vm2_base')
+
+# Agregar línea
+plot <- plot %>% add_trace(y = ~Var_vm2, type = 'scatter', mode = 'lines', name = 'Var_vm2')
+
+# Diseño del gráfico
+plot <- plot %>% layout(barmode = 'stack', yaxis = list(title = 'Valores'), xaxis = list(title = 'Trimestres'), showlegend = TRUE)
+
+# Mostrar el gráfico
+plot
+
+```
+
+
+# Resultados {#resultados}
+
+Los resultados indican que la dinámica de la velocidad del dinero se vincula principalmente con el PIB, la inflación, créditos, depósitos, la tasa de interés pasiva efectiva y las Reservas Internacionales Netas. 
+
+- **PIB:** Muestra una relación positiva, es decir, cuando los agentes realizan la compra de bienes, la velocidad se incrementa debido al aumento de las transacciones de bienes.
+
+- **Inflación:** El aumento de la inflación tiende a reducir la velocidad, ya que una inflación moderada está asociada con el poder adquisitivo de la moneda, lo que conlleva a una disminución de la velocidad. No obstante, en episodios de alta inflación o hiperinflación, se observa un aumento de la velocidad. Además, la alta inflación también impacta la percepción del valor del dinero, llevando a un gasto más rápido para evitar la pérdida de poder adquisitivo y, por ende, aumentando la velocidad del dinero.
+
+- **Tasa de interés:** Actúa como el costo de oportunidad de retener el dinero en circulación o en cuentas de ahorro. Una elevada tasa de interés conlleva a una disminución en la demanda de dinero, lo que resulta en un aumento en la velocidad del dinero debido a la relación inversa entre ambas variables.
+
+- **RIN:** Un incremento en la reservas internacionales fortalece la confianza en la moneda local y proporciona al banco central la capacidad de inyectar más liquidez en la economía. En un contexto de economía desdolarizada, la moneda local desempeña funciones como unidad de cuenta y medio de pago. Lo cual incrementa la demanda de dinero y, en consecuencia la velocidad de circulación disminuye. 
+
+- **Depósitos:** Un aumento en los depósitos podría influir en el aumento de la velocidad, lo que significaría que los agentes guardan su dinero en ahorros a mediano y largo plazo.
+
+- **Créditos:** En el caso de los créditos, un aumento de estos generaría un aumento en el gasto y las transacciones, aumentando la velocidad del dinero.
+
+
+
+# Referencias {#references}
+
+::: {#refs}
+:::

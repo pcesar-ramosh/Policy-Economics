@@ -1,0 +1,12 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Introducción}{1}{section*.2}%
+\contentsline {subsection}{Definición de velocidad del dinero}{2}{section*.3}%
+\contentsline {section}{Hechos estilizados}{2}{section*.4}%
+\contentsline {subsection}{Comportamiento de la velocidad de dinero}{2}{section*.5}%
+\contentsline {subsection}{Análisis entre el agregado monetarios m2 y la Velocidad del dinero}{3}{section*.6}%
+\contentsline {subsection}{Relación de velocidad de dinero y agregado monetario \(m2\)}{4}{section*.7}%
+\contentsline {section}{Revisión de la literatura}{5}{section*.8}%
+\contentsline {section}{Marco metodológico}{6}{section*.9}%
+\contentsline {subsection}{Descomposición histórica del Modelo VAR}{7}{section*.10}%
+\contentsline {section}{Resultados}{7}{section*.11}%
+\contentsline {section}{Referencias}{8}{section*.12}%

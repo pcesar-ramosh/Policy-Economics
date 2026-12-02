@@ -1,0 +1,10 @@
+name: Publish Document
+title:
+username:
+account: rpubs
+server: rpubs.com
+hostUrl: rpubs.com
+appId: https://api.rpubs.com/api/v1/document/1138520/fc72308e73f34410b8619dbc9186b76d
+bundleId: https://api.rpubs.com/api/v1/document/1138520/fc72308e73f34410b8619dbc9186b76d
+url: http://rpubs.com/pcesar_ramos/1138520
+version: 1
