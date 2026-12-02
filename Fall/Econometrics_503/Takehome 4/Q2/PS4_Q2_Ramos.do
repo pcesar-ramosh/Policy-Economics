@@ -1,4 +1,4 @@
-* E52 Cesar Ramos
+* E52 Cesar Ramos Huarachi
 clear all
 cls
 
