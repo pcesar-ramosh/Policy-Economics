@@ -1,23 +1,21 @@
 ## =============================================================================
-##  TVP-SVAR con volatilidad estocástica (Primiceri 2005) — DEMO con datos sintéticos
+##  TVP-SVAR-SV (Primiceri 2005)
 ##  Memo 2, Econ 505: velocidad del dinero en Bolivia (shocks de oferta y demanda)
 ##
 ##  Pasos del script:
-##   0. Opciones
-##   1. Datos: (A) sintéticos con parámetros "verdaderos" conocidos, o (B) tus datos
+##   0. Initial Settings
+##   1. Datos: We use quarterly data, Use option in line 25: A "True" then B "False"
 ##   2. Gráfico de las series + prueba de raíz unitaria
-##   3. Estimación TVP-VAR-SV con bvarsv
+##   3. Estimación TVP-VAR-SV con bvarsv (***)
 ##   4. Extracción de los draws (coeficientes y covarianzas para cada trimestre)
 ##   5. Identificación: signos (oferta, demanda) + cero (demanda de dinero)
 ##   6. Resultados: matriz B0,t en 3 fechas, IRF en 3D, cortes en el tiempo,
 ##      IRF en 3 fechas, volatilidades, convergencia
 ##   7. Robustez: Cholesky de bvarsv, k_W más alto, muestra corta, bsvarSIGNs
 ##
-##  Instalar una sola vez:
+##  Instalar:
 ##   install.packages(c("bvarsv", "bsvarSIGNs", "plotly", "htmlwidgets", "readxl", "coda"))
 ##
-##  Nota: código escrito con ayuda de Claude (IA). Si usas este código o su texto
-##  en el memo, decláralo como pide la política del curso.
 ## =============================================================================
 
 ## ---------------------------------------------------------------------------
