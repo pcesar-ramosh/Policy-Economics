@@ -41,7 +41,7 @@ NBURN <- if (RAPIDO) 2000 else 5000
 
 DIR <- "salidas"
 dir.create(DIR, showWarnings = FALSE)
-set.seed(2026)
+set.seed(2026) # Needed because are MCMC simulation, based in random draws! 
 library(bvarsv)
 
 NOMBRES_V <- c("dy", "pi", "dv")
@@ -138,6 +138,7 @@ cargar_datos_reales <- function(archivo) {
   list(Y = Y, fechas = fechas[-1], verdad = NULL)
 }
 
+### ********************************************************************** ###
 datos  <- if (USAR_SINTETICOS) simular_datos() else cargar_datos_reales(ARCHIVO_DATOS)
 Y      <- datos$Y
 fechas <- datos$fechas
