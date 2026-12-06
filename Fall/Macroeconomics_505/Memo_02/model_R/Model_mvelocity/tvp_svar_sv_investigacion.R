@@ -1,37 +1,57 @@
 ## =============================================================================
-##  TVP-SVAR CON VOLATILIDAD ESTOCÁSTICA — VERSIÓN DE INVESTIGACIÓN
-##  Velocidad del dinero en Bolivia: shocks de oferta y demanda (1990-2026)
+##  TVP-SVAR WITH STOCHASTIC VOLATILITY
+##  Velocity of Money in Bolivia: Supply and Demand Shocks (1990–2026)
 ##  Memo 2, Econ 505 (Williams College)
+##  Professor: Ken Kuttner, PhD.
+##  Update: Cesar Ramos
 ##
-##  Modelo:  Primiceri (2005), con la corrección de Del Negro y Primiceri (2015),
-##           estimado con el paquete 'bvarsv' (Krueger 2015).
-##  Identificación (período por período, Benati y Mumtaz 2007):
-##           restricciones de signo (Rubio-Ramírez, Waggoner y Zha 2010)
-##           + restricción de cero en el impacto (Arias, Rubio-Ramírez y Waggoner 2018).
+##  Code Based in following repositories
+##  Model:  Primiceri (2005), with the Del Negro and Primiceri (2015) correction,
+##          estimated using the 'bvarsv' package (Krueger, 2015).
 ##
-##  QUÉ PRODUCE (carpeta 'resultados/'):
-##   PDF vectoriales (resolución ilimitada, estilo paper):
-##     F01_hechos_estilizados.pdf     F02_series_var.pdf
-##     F03_irf_3d.pdf                 F04_irf_en_el_tiempo.pdf
-##     F05_irf_tres_fechas.pdf        F06_matriz_impacto_tiempo.pdf
-##     F07_descomposicion_varianza.pdf F08_descomposicion_historica.pdf
-##     F09_volatilidad.pdf            F10_diagnosticos_mcmc.pdf
-##     F11_robustez.pdf
-##   Excel:  resultados_tvp_svar_sv.xlsx  (series, IRF, matrices para gráficos 3D, tablas)
-##   MATLAB: graficos_3d_matlab.m        (lee el Excel y dibuja las superficies 3D)
-##   Reproducibilidad: configuracion y sessionInfo.txt
+##  Identification (period-by-period, Benati and Mumtaz, 2007):
+##          sign restrictions (Rubio-Ramírez, Waggoner, and Zha, 2010)
+##          + zero-impact restriction (Arias, Rubio-Ramírez, and Waggoner, 2018).
 ##
-##  Paquetes obligatorios: install.packages(c("bvarsv", "readxl", "writexl"))
-##  Opcionales (recomendados): install.packages(c("seasonal", "tseries", "coda"))
+##  Save the following outputs in the 'results/' folder:
 ##
-##  Código preparado con ayuda de Claude (IA): decláralo en el memo según la política del curso.
+##  Vector PDFs (unlimited resolution, paper-style format):
+##      F01_stylized_facts.pdf
+##      F02_var_series.pdf
+##      F03_3d_irf.pdf
+##      F04_irf_over_time.pdf
+##      F05_irf_three_dates.pdf
+##      F06_time_varying_impact_matrix.pdf
+##      F07_variance_decomposition.pdf
+##      F08_historical_decomposition.pdf
+##      F09_volatility.pdf
+##      F10_mcmc_diagnostics.pdf
+##      F11_robustness.pdf
+##
+##  Excel:
+##      tvp_svar_sv_results.xlsx
+##      (series, IRFs, matrices for 3D plots, tables)
+##
+##  MATLAB:
+##      matlab_3d_plots.m
+##      (reads the Excel file and generates the 3D surfaces)
+##
+##  Reproducibility:
+##      configuration and sessionInfo.txt
+##
+##  Required packages:
+##      install.packages(c("bvarsv", "readxl", "writexl"))
+##
+##  Optional (recommended):
+##      install.packages(c("seasonal", "tseries", "coda"))
+##
 ## =============================================================================
 
 ## ---------------------------------------------------------------------------
 ## 0. OPCIONES
 ## ---------------------------------------------------------------------------
 RAPIDO   <- TRUE    # TRUE: prueba (pocos draws). FALSE: versión final del memo (más lenta)
-IDIOMA   <- "es"    # "es" o "en": idioma de las etiquetas de los gráficos (el memo va en inglés)
+IDIOMA   <- "en"    # "es" o "en": idioma de las etiquetas de los gráficos (el memo va en inglés)
 ROBUSTEZ <- TRUE    # re-estima el modelo con especificaciones alternativas
 DIR      <- "resultados"
 

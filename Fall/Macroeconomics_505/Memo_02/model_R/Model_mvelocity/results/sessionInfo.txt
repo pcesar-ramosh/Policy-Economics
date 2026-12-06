@@ -1,0 +1,28 @@
+R version 4.4.1 (2024-06-14 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+
+
+locale:
+[1] LC_COLLATE=English_United States.utf8  LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8 LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: America/La_Paz
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] bvarsv_1.1
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.7.3        cli_3.6.3          rlang_1.2.0        renv_1.1.2         glue_1.7.0        
+ [6] zoo_1.8-13         TTR_0.24.4         xts_0.14.1         x13binary_1.1.61.1 readxl_1.4.5      
+[11] writexl_1.5.4      fansi_1.0.6        quadprog_1.5-8     grid_4.4.1         cellranger_1.1.0  
+[16] tibble_3.2.1       lifecycle_1.0.5    compiler_4.4.1     coda_0.19-4.1      Rcpp_1.0.12       
+[21] pkgconfig_2.0.3    seasonal_1.10.0    lattice_0.22-6     utf8_1.2.4         curl_5.2.1        
+[26] pillar_1.9.0       magrittr_2.0.3     quantmod_0.4.26    tools_4.4.1        tseries_0.10-62   
