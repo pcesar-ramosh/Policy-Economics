@@ -2,13 +2,16 @@
 ##  TVP-SVAR WITH STOCHASTIC VOLATILITY
 ##  Velocity of Money in Bolivia: Supply and Demand Shocks (1990-2026)
 ##  Memo 2, Econ 505 (Williams College) - Professor: Ken Kuttner
-##  Update: Cesar Ramos
+##  Adapted by: Cesar Ramos
+##  Date: November 20, 2026 Fridsy
 ##
-##  Model:          Primiceri (2005), with the Del Negro and Primiceri (2015) correction,
-##                  estimated with the R package 'bvarsv' (Krueger 2015).
-##  Identification: period by period (Benati and Mumtaz 2007), with sign restrictions
-##                  (Rubio-Ramirez, Waggoner and Zha 2010) and a zero impact restriction
-##                  (Arias, Rubio-Ramirez and Waggoner 2018).
+##  Credits:
+##    Estimation uses the R package 'bvarsv' (Krueger 2015), which implements
+##    the model of Primiceri (2005) with the Del Negro and Primiceri (2015)
+##    correction. The identification follows the methods of Benati and Mumtaz
+##    (2007), Rubio-Ramirez, Waggoner and Zha (2010) and Arias, Rubio-Ramirez
+##    and Waggoner (2018). These methods were adapted and applied to Bolivian
+##    quarterly data (BCB and INE).
 ##
 ##  Outputs (folder 'results/'):
 ##    F01_stylized_facts.pdf               F02_var_series.pdf
@@ -27,15 +30,15 @@
 
 
 ## -----------------------------------------------------------------------------
-## 0. SETTINGS
+## 0. Initial settings
 ## -----------------------------------------------------------------------------
-library(bvarsv)
-set.seed(2026)                                   # this makes reproducible
+library(bvarsv)                        # Before that, install bvarsv
+set.seed(2026)                         # this makes reproducible
 OUT <- "results"
 dir.create(OUT, showWarnings = FALSE)
 
 ## Baseline model. Running time depends only on the draws:
-## Suggest: for the final version use nrep = 30000, nburn = 10000, n_draws = 1000.
+## Suggest (It take at least 1 hour): for the final version use nrep = 30000, nburn = 10000, n_draws = 1000.
 cfg <- list(
   file      = "datos_trimestrales_empalmado.xlsx",   # quarterly data (levels)
   sheet     = "trimestral",
@@ -185,7 +188,7 @@ lag_selection <- function(Y, pmax = 4) {
   }))
 }
 
-
+## This part take lots of time!
 ## -----------------------------------------------------------------------------
 ## 2. ESTIMATION (MCMC) AND POSTERIOR DRAWS
 ## -----------------------------------------------------------------------------
@@ -218,7 +221,7 @@ extract_draws <- function(fit, cfg) {
   list(A = A, S = S, C = C, nd = nd, nT = nT, n_tot = n_tot)
 }
 
-
+## We identify the relationship between shocks and relevant variable
 ## -----------------------------------------------------------------------------
 ## 3. IDENTIFICATION, IMPULSE RESPONSES AND DECOMPOSITIONS
 ## -----------------------------------------------------------------------------
@@ -816,25 +819,8 @@ for (s in 1:3) {
 }
 writexl::write_xlsx(sheets, file.path(OUT, "tvp_svar_sv_results.xlsx"))
 
-## 11.3 MATLAB script that draws the 3D surfaces from the Excel file
-writeLines(c(
-  "% 3D surfaces of the cumulative velocity response (reads the Excel file produced in R)",
-  "file   = 'tvp_svar_sv_results.xlsx';",
-  "shocks = {'Supply', 'Demand', 'MoneyDemand'};",
-  "titles = {'supply', 'demand', 'money demand'};",
-  "for k = 1:numel(shocks)",
-  "    T = readtable(file, 'Sheet', ['3D_V_' shocks{k} '_p50']);",
-  "    date = T.date;  Z = T{:, 2:end};  h = 0:size(Z, 2) - 1;",
-  "    figure('Color', 'w', 'Position', [100 100 760 520]);",
-  "    surf(h, date, Z, 'EdgeColor', [0.3 0.3 0.3], 'EdgeAlpha', 0.25);",
-  "    xlabel('Horizon (quarters)'); ylabel('Date'); zlabel('Cumulative velocity response (%)');",
-  "    title(['Velocity after a ' titles{k} ' shock']);",
-  "    colormap(parula); colorbar; view(-35, 28); grid on; box on;",
-  "    set(gca, 'FontName', 'Times New Roman', 'FontSize', 11);",
-  "    exportgraphics(gcf, ['irf3d_velocity_' shocks{k} '.pdf'], 'ContentType', 'vector');",
-  "end"), file.path(OUT, "matlab_3d_plots.m"))
 
-## 11.4 Reproducibility: R session and main results
+## 11.3 Reproducibility: R session and main results
 writeLines(utils::capture.output(utils::sessionInfo()), file.path(OUT, "sessionInfo.txt"))
 saveRDS(list(cfg = cfg, dates = dates, irf = id$irf, B0 = id$B0, fevd = id$fevd, hd = id$hd, resp = resp),
         file.path(OUT, "results_base.rds"))
