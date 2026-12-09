@@ -120,3 +120,4 @@ fig.tight_layout(rect=(0, 0.03, 1, 1))
 save(fig, "F15_velocity_parallel_premium")
 
 plt.show()
+# Used for the memo 2, I need to add more plots
